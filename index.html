@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Command Center</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">Command Center</div>
+      <div class="header-tabs">
+        <button class="htab active">Board</button>
+        <button class="htab">List</button>
+        <button class="htab">Timeline</button>
+      </div>
+      <div class="header-right">
+        <div class="search-box">
+          <svg
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            style="color: var(--muted)"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Search tasks..."
+            id="searchInput"
+            oninput="filterTasks()"
+          />
+        </div>
+        <button class="hbtn hbtn-ghost" onclick="showFilters()">Filter</button>
+        <button class="hbtn hbtn-primary" onclick="openNewTask()">
+          + New Task
+        </button>
+      </div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="filter-row" id="filterRow">
+      <button class="fbtn active" onclick="setFilter(this, 'all')">All</button>
+      <button class="fbtn" onclick="setFilter(this, 'mine')">
+        Assigned to me
+      </button>
+      <button class="fbtn" onclick="setFilter(this, 'overdue')">Overdue</button>
+      <button class="fbtn" onclick="setFilter(this, 'soon')">Due soon</button>
+      <button class="fbtn" onclick="setFilter(this, 'high')">
+        High priority
+      </button>
+    </div>
+    <div class="board" id="board"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
